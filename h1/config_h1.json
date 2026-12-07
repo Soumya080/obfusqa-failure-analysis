@@ -1,0 +1,30 @@
+{
+  "items": "/content/drive/MyDrive/obfusqa_runs/agent/items.jsonl",
+  "hand_dir": "/content/drive/MyDrive/obfusqa_runs/agent",
+  "output_dir": "/content/drive/MyDrive/obfusqa_runs/h1",
+  "item_limit": null,
+
+  "models": {
+    "llama": {"id": "meta-llama/Llama-3.1-8B-Instruct"},
+    "qwen":  {"id": "Qwen/Qwen2.5-7B-Instruct"}
+  },
+  "style_generator": "qwen",
+
+  "vllm": {"dtype": "bfloat16", "max_model_len": 4096, "gpu_memory_utilization": 0.88, "seed": 0},
+
+  "generation": {"max_tokens": 32, "top_logprobs": 20, "n_samples": 5, "sample_temperature": 0.7,
+                 "chunk_size": 512},
+
+  "style": {"spell_rate": 0.3, "spell_max_edits": 4, "casual_len_ratio": [0.5, 2.5]},
+
+  "obf_variants": ["NEI", "DI", "CO"],
+  "style_variants": ["SPELL", "CASUAL"],
+  "signals": ["neg_mean_logprob", "max_entropy", "one_minus_ptrue", "dispersion"],
+
+  "analysis": {
+    "n_boot": 10000, "seed": 0,
+    "h1": {"max_style_access_fail": 0.10, "max_obf_auroc": 0.65, "min_signals": 3,
+           "falsify_obf_auroc": 0.75, "silent_share": 0.50}
+  },
+  "seed": 0
+}

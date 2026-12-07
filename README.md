@@ -31,6 +31,16 @@ scoring (`src/data.py`); otherwise BASE accuracy reads ~12%.
 - Recompute tables from saved outputs: `python -m src.rescore <run_dir>`, then `python -m src.factors <run_dir>/rescored`.
 - CPU tests: `python -m pytest -q tests/`
 
+## H1 pilot (preregistered, not yet run)
+Do uncertainty signals track unreachable answers, or only unfamiliar wording? On facts the model knows, style
+rewrites (typos, casual register) vs ObfusQA's NEI/DI/CO, with four uncertainty signals. See
+`PREREGISTRATION_H1.md`, `h1/`, `notebooks/run_h1_colab.ipynb`.
+
+## Agent pilot (shelved)
+Do retrieval agents search when obfuscation breaks access to a fact they know? Conditions C0-C3 on three models
+(prompted and RL-trained), BM25 over Wikipedia. See `PREREGISTRATION_v2.md`, `agent/README.md`,
+`notebooks/run_agent_colab.ipynb`.
+
 ## In progress
 Single-factor variants (indirection-only, distractor-only, context-only, overlap-matched paraphrase), NEI resolution
 probes with hand-checked entities, and human validation of the failure attribution. See `ANALYSIS_PLAN.md`.
