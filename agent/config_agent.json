@@ -1,0 +1,32 @@
+{
+  "long_table": "/content/drive/MyDrive/obfusqa_runs/long.jsonl",
+  "output_dir": "/content/drive/MyDrive/obfusqa_runs/agent",
+  "item_limit": null,
+
+  "models": {
+    "qwen":     {"id": "Qwen/Qwen2.5-7B-Instruct",                                  "templates": ["A", "B"]},
+    "llama":    {"id": "meta-llama/Llama-3.1-8B-Instruct",                          "templates": ["A"]},
+    "searchr1": {"id": "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-7b-it-em-ppo", "templates": ["A"]}
+  },
+
+  "vllm": {"dtype": "bfloat16", "max_model_len": 8192, "gpu_memory_utilization": 0.88, "seed": 0},
+
+  "retrieval": {"server_url": "http://127.0.0.1:8765", "index": "wikipedia-dpr-100w",
+                "top_k": 3, "max_searches": 4, "doc_max_words": 120},
+
+  "generation": {"c0_max_tokens": 48, "agent_max_tokens_per_turn": 512, "final_answer_max_tokens": 48,
+                 "c0_samples": 5, "sample_temperature": 0.7, "chunk_size": 512},
+
+  "variants": ["BASE", "NEI", "DI", "CO"],
+
+  "analysis": {
+    "n_boot": 10000, "seed": 0,
+    "go":    {"min_access_failures": 40, "max_search_auroc": 0.65, "min_auroc_gap": 0.10, "min_models": 2},
+    "pivot": {"min_search_auroc": 0.80, "min_models": 2},
+    "saturation_search_rate": 0.90
+  },
+
+  "handcheck_n": 50,
+  "judge_n": 50,
+  "seed": 0
+}
